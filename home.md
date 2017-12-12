@@ -4,7 +4,7 @@ This wiki is the main source of documentation for both users and developers work
 
 # Guides
 
-* [User Guide](/user-guide/contents.md)
+* [User Guide](/user-guide/contents)
 * Developer's Guide
 
 # Questions or issues?
