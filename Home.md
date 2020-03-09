@@ -10,9 +10,13 @@ This wiki is the main source of documentation for **users** and **developers** w
 
 Get a quick overview of this project
 
+!(icons/download.png)
+
 **User Guide**
 
 Instructions on how to download, install, and use the toolbox
+
+!(icons/document.png)
 
 **Developer documentation**
 
