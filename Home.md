@@ -4,6 +4,8 @@ This wiki is the main source of documentation for **users** and **developers** w
 
 ## Quick navigation
 
+!(icons/about.png)
+
 **About**
 
 Get a quick overview of this project
