@@ -8,20 +8,15 @@ Welcome to the **developer documentation** for the **Linear Assignment toolbox**
 ## Development version
 
 1. To get the latest development version of the code, clone the repository using Git
-
 ```
 git clone git@biof-git.colorado.edu:biofrontiers-imaging/lap-cell-tracker.git
 cd lap-cell-tracker
 ```
-
 2.  Switch to the development branch
-
 ```
 git checkout dev
 ```
-
-3. Add the tbx/ directory to the MATLAB path
-
+3. Add the `tbx` directory to the MATLAB path
 ```
 addpath('tbx/')
 ```
