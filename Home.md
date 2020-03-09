@@ -4,7 +4,7 @@ This wiki is the main source of documentation for **users** and **developers** w
 
 ## Quick navigation
 
-!(icons/about.png)
+!(https://biof-git.colorado.edu/biofrontiers-imaging/lap-cell-tracker/wikis/icons/about.png)
 
 **About**
 
