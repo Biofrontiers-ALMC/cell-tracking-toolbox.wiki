@@ -4,20 +4,17 @@ This wiki is the main source of documentation for **users** and **developers** w
 
 ## Quick navigation
 
-!(https://biof-git.colorado.edu/biofrontiers-imaging/lap-cell-tracker/wikis/icons/about.png)
-
-**About**
+[<img src='icons/about.png'>](overview)
+**Overview**
 
 Get a quick overview of this project
 
-!(icons/download.png)
-
+[<img src='icons/download.png'>](user-guide)
 **User Guide**
 
 Instructions on how to download, install, and use the toolbox
 
-!(icons/document.png)
-
+[<img src='icons/document.png'>](documentation)
 **Developer documentation**
 
 Full documentation on the project
