@@ -1,96 +1,101 @@
-LAPLinker (Generated 20-Feb-2020 16:22:48)
-Properties
-==========
+LAPLinker (Generated 09-Mar-2020 14:18:31)
 
-Solver
-   Solver - Algorithm to solve assignment problem
+[[_TOC_]]
 
-  Get Access: public
-  Set Access: public
+## Class Properties
 
-LinkedBy
-   LinkedBy - Data fieldname used to link cells
+### Solver
+  Solver - Algorithm to solve assignment problem
 
   Get Access: public
   Set Access: public
 
-LinkCostMetric
-   LinkCostMetric - Metric to compute linking costs
+### LinkedBy
+  LinkedBy - Data fieldname used to link cells
 
   Get Access: public
   Set Access: public
 
-LinkScoreRange
-   LinkScoreRange - Valid linking score range
+### LinkCostMetric
+  LinkCostMetric - Metric to compute linking costs
 
   Get Access: public
   Set Access: public
 
-MaxTrackAge
-   MaxTrackAge - How many frames a track can go before tracking stops
+### LinkScoreRange
+  LinkScoreRange - Valid linking score range
 
   Get Access: public
   Set Access: public
 
-TrackDivision
-   TrackDivision - If true, division events will be tracked
+### MaxTrackAge
+  MaxTrackAge - How many frames a track can go before tracking stops
 
   Get Access: public
   Set Access: public
 
-DivisionParameter
-   DivisionParameter - Data fieldname used to track division
+### TrackDivision
+  TrackDivision - If true, division events will be tracked
 
   Get Access: public
   Set Access: public
 
-DivisionScoreMetric
-   DivisionScoreMetric - Metric to compute division likelihood
+### DivisionParameter
+  DivisionParameter - Data fieldname used to track division
 
   Get Access: public
   Set Access: public
 
-DivisionScoreRange
-   DivisionScoreRange - Valid division score range
+### DivisionScoreMetric
+  DivisionScoreMetric - Metric to compute division likelihood
 
   Get Access: public
   Set Access: public
 
-MinFramesBetweenDiv
-   MinFramesBetweenDiv - Minimum number of frames between division events
+### DivisionScoreRange
+  DivisionScoreRange - Valid division score range
 
   Get Access: public
   Set Access: public
 
-metadata
-   metadata - Struct for user to store metadata
+### MinFramesBetweenDiv
+  MinFramesBetweenDiv - Minimum number of frames between division events
+
+  Get Access: public
+  Set Access: public
+
+### metadata
+  metadata - Struct for user to store metadata
 
   Get Access: public
   Set Access: private
 
-tracks
-   Data structure for track data
+### tracks
+  Data structure for track data
 
   Get Access: public
   Set Access: private
 
-activeTrackIDs
-  LAPLinker/activeTrackIDs is a property.
+### activeTrackIDs
+ LAPLinker/activeTrackIDs is a property.
 
   Get Access: public
   Set Access: private
 
-NumTracks
-   NumTracks - Number of tracks
+### NumTracks
+  NumTracks - Number of tracks
 
   Get Access: public
   Set Access: public
 
-getTrack
-LAPLinker/getTrack is a func  Default value:  getTrack(obj, trackID)
+## Class Methods
+
+### getTrack
+LAPLinker/getTrack is a function.
+    track = getTrack(obj, trackID)
 
 
-updateTrack
+### updateTrack
  UPDATETRACK  Modify track data
  
    OBJ = UPDATETRACK(OBJ, TRACK, FRAME, DATA) inserts data into
@@ -108,7 +113,7 @@ updateTrack
    OBJ = UPDATETRACK(OBJ, 5, 3, struct('Centroid', [10, 3]));
 
 
-startTrack
+### startTrack
  OBJ = NEWTRACK(OBJ, FIRSTFRAME, DATA) creates a new track
  entry in the data structure. FIRSTFRAME should be the frame
  number of the first frame for the track. 
@@ -124,7 +129,7 @@ startTrack
  cannot have 'Frame' as a data property.
 
 
-importsettings
+### importsettings
  IMPORTSETTINGS  Import settings from text file
  
    IMPORTSETTINGS(OBJ) will create a dialog box allowing the
@@ -138,7 +143,7 @@ importsettings
    See also: LAPLinker/EXPORTSETTINGS
 
 
-exportsettings
+### exportsettings
  EXPORTSETTINGS  Write tracking properties to text file
  
    EXPORTSETTINGS(OBJ) will create a dialog box allowing the
@@ -152,7 +157,7 @@ exportsettings
    See also: LAPLinker/importsettings
 
 
-updateMetadata
+### updateMetadata
  UPDATEMETADATA  Update the metadata struct
  
    OBJ = UPDATEMETADATA(OBJ, PARAM1, VALUE1, ... PARAMN,
@@ -171,11 +176,11 @@ updateMetadata
    from underscore.
 
 
-splitTrack
+### splitTrack
  Split the tracks
 
 
-assignToTrack
+### assignToTrack
  ASSIGNTOTRACK  Assign data to tracks
  
    OBJ = ASSIGNTOTRACK(OBJ, FRAME, DATA) assigns new data to
@@ -211,11 +216,11 @@ assignToTrack
    See also: regionprops
 
 
-LAPLinker
+### LAPLinker
  Constructor function
 
 
-lapjv
+### lapjv
   LAPJV  Jonker-Volgenant Algorithm for Linear Assignment Problem.
  
   [ROWSOL,COST,v,u,rMat] = LAPJV(COSTMAT, resolution) returns the optimal column indices,
@@ -257,7 +262,7 @@ lapjv
  {
 
 
-munkres
+### munkres
  MUNKRES  Munkres (Hungarian) linear assignment
  
    [I, C] = MUNKRES(M) returns the column indices I assigned to each row,
@@ -280,7 +285,7 @@ munkres
    http://csclab.murraystate.edu/bob.pilgrim/445/munkres.html
 
 
-computecost
+### computecost
  COMPUTECOST  Compute the cost to link tracks
  
    COMPUTECOST(TRACK, DET, METHOD) computes the cost of
@@ -294,6 +299,6 @@ computecost
     data should have 'PixelIdxList')
 
 
-empty
+### empty
 Returns an empty object array of the given size
 
