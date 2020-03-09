@@ -9,7 +9,7 @@ This toolbox was written from scratch based on the Nature Methods paper above. H
 
 ## Help!
 
-If you need help using the code, please send us a ticket at biof-imaging@colorado.edu.
+If you need help using the code, please send us a ticket at [biof-imaging@colorado.edu](mailto:biof-imaging@colorado.edu).
 
 If you found a bug, please submit a report on the [Issue Tracker](https://biof-git.colorado.edu/biofrontiers-imaging/lap-cell-tracker/issues)
 
