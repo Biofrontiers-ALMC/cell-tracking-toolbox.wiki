@@ -2,6 +2,10 @@ The purpose of this toolbox is to track objects in time-lapse microscope images.
 
 ## The image analysis pipeline
 
+![Image analysis pipeline](img/imganalysispipeline.png)
+
+A typical image analysis pipeline is shown in the figure above. This toolbox assists with the third step: object tracking. This means that you will need to write your own object detection (or segmentation), as well as data measurement code (or use ``regionprops`` in MATLAB).
+
 
 
 
