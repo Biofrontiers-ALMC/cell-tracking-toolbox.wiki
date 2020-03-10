@@ -1,3 +1,5 @@
+> We are in the process of updating this wiki! Please contact Jian if you have any issues or questions.
+
 Welcome to the **user guide** for the **Linear Assignment toolbox**. If this is your first time here, we recommend that you start by reading the [overview](overview) to get an idea of how the toolbox works.
 
 [[_TOC_]]
