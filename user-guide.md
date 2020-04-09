@@ -6,9 +6,8 @@ Welcome to the **user guide** for the **Linear Assignment toolbox**. If this is 
 
 ## Download and installation
 
-1. The toolbox is hosted on Google Drive. Visit [this link](https://drive.google.com/drive/folders/1rRhFjL__6of-2AQ6GeJMWG25HjyFd3lW?usp=sharing) and download the latest version (highest version number)
-2. Make sure MATLAB has been installed on your computer
-3. Double-click the downloaded file. MATLAB should start and prompt you to install the toolbox.
+1. Visit the [Releases page](https://biof-git.colorado.edu/biofrontiers-imaging/lap-cell-tracker/-/releases) to download the latest version.
+2. Double-click the downloaded file. MATLAB should start and prompt you to install the toolbox.
 
 ### Check your installation
 
