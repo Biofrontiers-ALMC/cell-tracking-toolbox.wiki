@@ -13,7 +13,7 @@ L = LAPLinker;
 L.LinkCostMetric = 'pxintersect';
 ```
 
-[_TOC_]
+[[_TOC_]]
 
 ## Solver
 

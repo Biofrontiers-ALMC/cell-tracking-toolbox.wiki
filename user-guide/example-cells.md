@@ -4,7 +4,7 @@ This document will walk you through a full example of the image analysis
 pipeline and how the classes in this toolbox fit in. For this example, we will
 look at tracking bacteria growing under a microscope.
 
-[_TOC_]
+[[_TOC_]]
 
 ## Prerequisites
 

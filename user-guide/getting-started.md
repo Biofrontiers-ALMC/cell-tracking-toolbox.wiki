@@ -3,7 +3,7 @@
 This document will help you get up to speed on installing and running the
 toolbox.
 
-[_TOC_]
+[[_TOC_]]
 
 ## Installation
 
@@ -46,7 +46,7 @@ The default location of the Add-Ons directory is listed [here](https://www.mathw
 A typical image analysis pipeline has the following steps:
 
 ```mermaid
-Read image -> Segment objects -> Track objects -> Analyze data
+id1[Read image] -> id2[Segment objects] -> id3[Track objects] -> id4[Analyze data]
 ```
 
 The code in this toolbox helps with the last two steps (tracking objects and
