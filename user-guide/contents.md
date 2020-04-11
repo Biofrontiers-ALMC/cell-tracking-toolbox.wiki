@@ -13,6 +13,7 @@ This is a list of pages in the User's Guide for the Linear Assignment Tracking t
 ## Examples 
 
 * [Tracking growing cells](user-guide/example-cell-tracking)
+* [Analyzing tracked data](user-guide/data-analysis)
 
 ## Index
 
