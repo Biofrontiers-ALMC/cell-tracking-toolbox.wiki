@@ -22,9 +22,8 @@ After reviewing this document, you will be able to:
 
 1. Write code to segment cells using intensity threshold and watershed algorithms
 2. Change `LAPLinker` properties to set up tracking
-3. Generate an output file to validate the tracking
-4. Plot the length of a cell over time
-5. Plot a family tree of the cell
+3. Generate an output image to validate the tracking
+4. Save the tracked data
 
 ## Glossary
 
@@ -213,7 +212,7 @@ imshow(mask)
    pixels in each frame, as well as tracking division using the same metric. After
    division, each cell must grow for a minimum of 5 frames before dividing again.
 
-   Please see [configuring LAPLinker](configuring-laplinker) for more
+   Please see [configuring LAPLinker](user-guide/configuring-laplinker) for more
    details on these parameters.
 
 3. Insert the code into a for loop.
@@ -359,9 +358,6 @@ for iT = 1:17
     [imind, cm] = rgb2ind(Iout,256); 
     if iT == 1
         imwrite(imind, cm, 'output.gif', 'Loopcount',inf, 'DelayTime', 0.2);
-    elseif iT == 17
-        %Write a longer time delay for the last frame
-        imwrite(imind, cm, 'output.gif', 'writeMode', 'append', 'DelayTime', 1);
     else
         imwrite(imind, cm, 'output.gif', 'writeMode', 'append', 'DelayTime', 0.2);
     end
@@ -372,3 +368,16 @@ end
 This code should produce an output GIF that looks like:
 
 ![Tracked cells](../img/output.gif)
+
+## Saving the tracked data
+
+Now that tracking is complete, it is a good idea to save the data.
+
+```matlab
+trackdata = L.tracks;
+save('demodata.mat', 'trackdata')
+```
+
+[Continue to data analysis](user-guide/data-analysis)
+
+[< Back to User Guide](user-guide/contents) 

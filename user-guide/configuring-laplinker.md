@@ -1,8 +1,9 @@
 # Configuring LAPLinker
 
 This document lists the different configuration parameters for the `LAPLinker`
-class. The parameters are implemented as properties of a LAPLinker object. Hence
-you can change them by using dot notation.
+class. The parameters are implemented as properties of a LAPLinker object. 
+
+Property values can be changed using dot notation.
 
 **Example:**
 
@@ -24,12 +25,12 @@ Valid options are:
 * `'munkres'` - [Hungarian
   algorithm](https://en.wikipedia.org/wiki/Hungarian_algorithm)
 
-`lapjv` uses the MATLAB implementation shared by Yi Cao on the [MathWorks File Exchange](https://www.mathworks.com/matlabcentral/fileexchange/26836-lapjv-jonker-volgenant-algorithm-for-linear-assignment-problem-v3-0).
+Notes:
 
-`munkres` was developed in-house using the outline described by [Bob Pilgrim](http://csclab.murraystate.edu/~bob.pilgrim/445/munkres.html) at
+* `lapjv` uses the MATLAB implementation shared by Yi Cao on the [MathWorks File Exchange](https://www.mathworks.com/matlabcentral/fileexchange/26836-lapjv-jonker-volgenant-algorithm-for-linear-assignment-problem-v3-0).
+* `munkres` was developed in-house using the outline described by [Bob Pilgrim](http://csclab.murraystate.edu/~bob.pilgrim/445/munkres.html) at
 Murray State University.
-
-In internal testing, we found that `lapjv` performs about 10x faster than `munkres`.
+* In internal testing, we found that `lapjv` performs about 10x faster than `munkres`.
 
 ## LinkedBy
 
@@ -55,7 +56,7 @@ end
 
 Another common use case is to use the pixel locations in the mask to determined
 linked objects. This is best used for objects which do not move much from frame
-to frame (e.g. non-motile bacteria).
+to frame (e.g. non-motile bacteria - see [example](user-guide/example-cell-tracking)).
 
 ```matlab
 L = LAPLinker;
@@ -85,14 +86,15 @@ there are two built-in methods:
    This option requires a list of pixel locations for each object (e.g.
    `PixelIdxList` from `regionprops`).
 
-You can also define your own method for computing the linking cost.
+You can also define your own function for computing the linking cost.
 
-* The method must have the following signature: `function(previousData, newData)` where
+* The function must have the following signature: `function(previousData, newData)` where
 `previousData` is a struct array containing data from the previous frame and
 `newData` is a struct array containing data from the current frame.
-* The output must be a MxN matrix where M is the number of objects in the
+* The output must be an MxN matrix where M is the number of objects in the
   previous frame (i.e. `M = numel(previousData)` and N is the number of objects in
   the current frame (i.e. `N = numel(newData)`).
+* The function file should be on the MATLAB search path.
 
 ## LinkScoreRange
 
@@ -110,16 +112,19 @@ defined:
 
 ## MaxTrackAge
 
-`MaxTrackAge` specifies how many frames an object is allowed to go untracked
+`MaxTrackAge` is a number specifying how many frames an object is allowed to go untracked
 before tracking stops. This parameter is useful if the movie contains objects
 that drift in and out of the field of view or if objects can travel behind or in
 front of other objects.
 
 ## TrackDivision
 
-`TrackDivision` specifies if division events should be tracked. 
+`TrackDivision` is a logical value (i.e. `true` or `false`) that specifies if division events should be identified.
 
-Division events are identified before new tracks are created.
+The code tests for division events when an object is not linked to an object in
+a previous frame (i.e. a new track should be created). Division events are
+identified using a similar metric to linking cells.
+
 
 ## DivisionParameter
 
@@ -135,12 +140,16 @@ likelihood scores (similar to [`LinkCostMetric`](configuring-lapliker#linkcostme
 ## DivisionScoreRange
 
 `DivisionScoreRange` specifies the range of acceptable scores when deciding if a
-division event has occured. This is similar to  [`LinkScoreRange`](configuring-lapliker#linkscorerange)
+division event has occured. This is similar to  [`LinkScoreRange`](configuring-lapliker#linkscorerange).
 
 ## MinFramesBetweenDiv
 
-`MinFramesBetweenDiv` specifies the minimum number of frames between division
+`MinFramesBetweenDiv` is a number that specifies the minimum number of frames between division
 events. An example use case for this parameter is in tracking crowded movies
 where objects are close together. In this case, the tracker might erroneously
 detect many division events since objects are too close to each other.
+
+If you are seeing many false division events, you can try increasing this value
+to see if it helps.
         
+[< Back to User Guide](user-guide/contents)

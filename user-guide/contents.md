@@ -1,16 +1,19 @@
 # User Guide
 
-Welcome to the User's Guide for  the Linear Assignment Tracking toolbox!
+This is a list of pages in the User's Guide for the Linear Assignment Tracking toolbox
 
 ## Basics
 
-* [Installation](getting-started#installation)
-* [Configuring LAPLinker](user-guide/configuring-laplinker)
-* [Index of classes and methods](index)
-* [Example of tracking cells](user-guide/example-cell-tracking)
+* [Getting started](user-guide/getting-started)
+* [Installing the toolbox](user-guide/getting-started#installation)
 * [The linear assignment framework](user-guide/linear-assignment)
-
-
-## The TrackArray object
-
+* [Configuring LAPLinker](user-guide/configuring-laplinker)
 * [Overview of TrackArray](user-guide/overview-trackarray)
+
+## Examples 
+
+* [Tracking growing cells](user-guide/example-cell-tracking)
+
+## Index
+
+* [Index of classes and methods](user-guide/index)
