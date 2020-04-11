@@ -1,4 +1,4 @@
-# Example of tracking
+# Example of cell tracking
 
 This document will walk you through a full example of the image analysis
 pipeline and how the classes in this toolbox fit in. For this example, we will
@@ -10,7 +10,7 @@ look at tracking bacteria growing under a microscope.
 
 * MATLAB R2016a or later with the Image Processing Toolbox [installed](https://www.mathworks.com/matlabcentral/answers/101885-how-do-i-install-additional-toolboxes-into-an-existing-installation-of-matlab)
 * The Linear Assignment toolbox is [installed](user-guide/getting-started#installation)
-* Download the example image file [celldemo.tif](img/celldemo.tif)
+* Download the example image file [celldemo.tif](uploads/57afa11c3e96b9e0825b4c2b03350384/celldemo.tif)
 
 The example file is a timelapse image showing two doublings of a cyanobacteria
 cell. We thank the [Cameron Lab](https://www.colorado.edu/lab/cameron/) for providing the cells to make this image.
