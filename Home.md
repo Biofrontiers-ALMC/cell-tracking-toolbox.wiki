@@ -2,13 +2,17 @@
 
 Welcome to the Linear Assignment Tracking toolbox wiki!
 
-The Linear Assignment Tracking Toolbox implements `LAPLinker`, a MATLAB class to track moving
-objects in a timelapse video. It is based on the linear assignment framework,
-first described by [Jaqaman et al. in Nature
-Methods](https://doi.org/10.1038/nmeth.1237). The toolbox also implements a data
-class `TrackArray` to hold time-series data.
+The Linear Assignment Tracking Toolbox implements two MATLAB classes: `LAPLinker` and
+`TrackArray` for tracking and analyzing time series data. 
 
-`LAPLinker` is designed to be used in a typical image analysis pipeline.
+`LAPLinker` tracks moving
+objects in a time-lapse video using the linear assignment framework described by [Jaqaman et al. in Nature
+Methods](https://doi.org/10.1038/nmeth.1237). `TrackArray` is a class to data to
+store and analyze time series data.
+
+The classes are designed to be used in a typical image analysis pipeline.
+
+**Example:**
 
 ```matlab
 %Initialize the LAPLinker object
@@ -43,11 +47,11 @@ Board](https://biof-git.colorado.edu/biofrontiers-imaging/lap-cell-tracker/issue
 or send us an email at biof-imaging@colorado.edu.
 
 For bug reports, please provide enough details to reproduce the error, including
-details of external files used. If possible, please include a minimal example
-that produces the error and post that. Please also include the full error message at
+details of external files used. Including a minimal example
+that produces the error will help us identify the problem. Please also include the full error message at
 the end of the report.
 
-## Contributer Guide
+## Contributor Guide
 
 If you are interested in contributing to the code, this section is for you.
 
@@ -58,7 +62,7 @@ If you are interested in contributing to the code, this section is for you.
 We would appreciate an acknowledgement in your publications or presentations. An
 example acknowledgement statement is:
 
-> This project uses the Linear Assignmene Tracking toolbox developed by Dr. Jian
+> This project uses the Linear Assignment Tracking toolbox developed by Dr. Jian
 > Wei Tay of the BioFrontiers Advanced Light Microscopy Core at the University
 > of Colorado Boulder.
 

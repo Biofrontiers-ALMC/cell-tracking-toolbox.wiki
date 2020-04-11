@@ -11,7 +11,8 @@ toolbox.
 2. Open the toolbox files (*.mltbx). Your system should prompt you to open the
    files with MATLAB. Select **Install**.
    
-   If MATLAB did not launch automatically, try the following steps:
+   
+(Optional) If MATLAB did not launch automatically, try the following steps:
    1. Launch MATLAB
    2. In MATLAB, navigate to the folder where the downloaded toolbox is saved
    3. Open the toolbox by double-clicking the file in the **Current Folder**
@@ -87,8 +88,8 @@ trackData = linker.tracks;
 
 ## Next steps
 
-* Work through an [example](user-guide/example-cells) tracking cells in a
-  timelapse image.
+* Work through an [example](user-guide/example-cell-tracking) tracking cells in a
+  time-lapse image.
 * Learn more about features of the toolbox in the [User
   Guide](user-guide/contents).
 

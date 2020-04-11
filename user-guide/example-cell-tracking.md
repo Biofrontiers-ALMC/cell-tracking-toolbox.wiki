@@ -1,8 +1,7 @@
 # Example of tracking
 
-This document will walk you through a full example of the image analysis
-pipeline and how the classes in this toolbox fit in. For this example, we will
-look at tracking bacteria growing under a microscope.
+This document will walk you through an example of tracking bacteria growing in a
+microscope time-lapse image. 
 
 [[_TOC_]]
 
@@ -12,26 +11,47 @@ look at tracking bacteria growing under a microscope.
 * The Linear Assignment toolbox is [installed](user-guide/getting-started#installation)
 * Download the example image file [celldemo.tif](img/celldemo.tif)
 
-The example file is a timelapse image showing two doublings of a cyanobacteria
-cell. We thank the [Cameron Lab](https://www.colorado.edu/lab/cameron/) for providing the cells to make this image.
-
-## Glossary
-
-* *Segmentation* - Identification of cells in the image
+`celldemo.tif` is a multi-page TIFF file containing time-lapse images of a
+growing cyanobacteria cell. We thank the [Cameron
+Lab](https://www.colorado.edu/lab/cameron/) for supplying us with the cells to make this
+image.
 
 ## Overview
 
 After reviewing this document, you will be able to:
 
-1. Write code to segment the cells in a single frame
-2. Decide on parameters for tracking the objects using `LAPLinker`
-3. Generate an output video file to validate the tracking
+1. Write code to segment cells using intensity threshold and watershed algorithms
+2. Change `LAPLinker` properties to set up tracking
+3. Generate an output file to validate the tracking
 4. Plot the length of a cell over time
 5. Plot a family tree of the cell
+
+## Glossary
+
+* *Segmentation* - Identification of cells in the image
+* *Tracking* - Identifying and grouping data from the same object between frames
+
+The following are common definitions used to describe [object-oriented code](https://www.mathworks.com/help/matlab/object-oriented-design-with-matlab.html?s_tid=CRUX_lftnav):
+
+* *Class*, e.g. `LAPLinker` class - The type of object.
+* *Class file* - The m-file that contains the code describing the object, e.g. `LAPLinker.m`
+* *Object*, e.g. `LAPLinker` object - An "instance" or concrete realization of a
+  class. You create an object by assigning a variable name to the class. 
+
+  Example: `obj = LAPLinker` results in `obj` which will be a `LAPLinker` object.
+* *Object properties*, e.g. LAPLinker properties - Properties contain data for
+  the object. For example, resulting time series data is stored in the property
+  `tracks` of a `LAPLinker` object. You access properties of an object using dot
+  notation: `obj.tracks`.
+* *Method* - A function defined within the class file that (typically) acts on
+  an object of that class. Methods are called using the object as the first
+  input argument: `treeplot(obj)`.
 
 ## Step-by-step
 
 ### Set up
+
+*This section is optional, but recommended if you are new to MATLAB*
 
 1. Create a new folder in your MATLAB directory and change your working directory
    to that folder
@@ -44,7 +64,7 @@ After reviewing this document, you will be able to:
    ```matlab
    edit exampleCells.m
    ```
-4. Copy or type the following commands into the script
+4. Copy or type the commands in the following sections into the script
 
 ### Segmenting the cells
 
@@ -54,8 +74,9 @@ After reviewing this document, you will be able to:
 To identify the cells in this image, we will use a simple [intensity
 thresholding
 algorithm](https://en.wikipedia.org/wiki/Thresholding_(image_processing)). The
-basic principle is to identify a threshold intensity that uniquely identifies
-cells in the image.
+basic principle is to identify a threshold intensity that identifies
+cells in the image (e.g. pixels above or below the threshold are cells and the
+rest are background).
 
 1. Read and display the first frame of the image using [`imwrite`](https://www.mathworks.com/help/matlab/ref/imwrite.html):
    ```matlab
@@ -68,44 +89,55 @@ cells in the image.
 
    For this example, since the cells have a dark border, it is easier to set a
    maximum threshold value. We will choose `1.65e4` for this example.
+
 3. Generate a mask (a binary image where true/white pixels indicate a cell and
    false/black pixels indicate the background)
    ```matlab
    mask = I < 1.65e4;
    ```
-4. Fill in the interior of the cell using `imfill`
+
+4. Display the mask to see the initial results (feel free to run this function
+   after each of the following steps)
+   ```matlab
+   imshow(mask, [])
+   ```
+
+5. Fill in the interior of the cell using `imfill`
    ```matlab
    mask = imfill(mask, 'holes');
    ```
 
-5. We want the edge of the cell to be smooth, so use [morphological opening](https://homepages.inf.ed.ac.uk/rbf/HIPR2/open.htm)
+6. Use [morphological
+   opening](https://homepages.inf.ed.ac.uk/rbf/HIPR2/open.htm) to smooth the
+   edges of the cell
    ```matlab
    mask = imopen(mask, strel('disk', 3));
    ```
 
-6. Thicken the cell masks to get a better fit
+7. Thicken the cell masks to get a better fit
    ```matlab
    mask = bwmorph(mask, 'thicken', 3);
    ```
 
-7. Remove any objects less than 300 pixels
+8. Remove any objects less than 300 pixels
    ```matlab
    mask = bwareaopen(mask, 300);
    ```
 
-6. Display the mask to check
+9. Display the final mask to check
    ```matlab
    imshow(mask)
    ```
 
 ### Measuring cell properties
 
-Once we have a mask, we can use MATLAB's ``regionprops`` function to measure
+Once we have a mask, we can use MATLAB's [``regionprops`` function](https://www.mathworks.com/help/images/ref/regionprops.html) to measure
 data about the cell. For this example, we will measure the center coordinate
 (`centroid`) and the length of the cell (`MajorAxisLength`).
 
 For tracking, since these cells are relatively stationary within the image, we
-can use the overlapping pixels metric to link them. To do so, we also need to
+can use the `pxintersect` metric to compute the ratio of overlapping pixels to
+identify the same object in different frames. To do so, we also need to
 get a list of pixels in the cell (`PixelIdxList`).
 
 Putting it all together, we get:
@@ -128,10 +160,8 @@ example, try reading in and segmenting frame 10.
    ```
 
 MATLAB will treat connected regions in the mask as a single object, so we have
-to split the cells apart. To do so, we will use a technique called a **watershed
-transform**.
-
-MATLAB has a great explanation of the algorithm [here](https://www.mathworks.com/company/newsletters/articles/the-watershed-transform-strategies-for-image-segmentation.html).
+to split the cells apart. To do so, we will use an algorithm known as the **watershed
+transform**. MATLAB has a great explanation of the algorithm [here](https://www.mathworks.com/company/newsletters/articles/the-watershed-transform-strategies-for-image-segmentation.html).
 
 We can follow the steps outlined in the documentation for the [watershed
 function](https://www.mathworks.com/help/images/ref/watershed.html):
@@ -141,10 +171,9 @@ function](https://www.mathworks.com/help/images/ref/watershed.html):
    dd = -bwdist(~mask);
    dd(~mask) = -Inf;
 
-   %Perform an h-minima transform to suppress minima 
-   %with a depth less than 1. This will prevent
-   %oversegmentation (cell divided into too many)
-   %separate objects
+   %Perform an h-minima transform to suppress minima with a depth
+   %less than 1. This will prevent oversegmentation (cell divided
+   %into too many separate objects)
    dd = imhmin(dd, 1);
    LL = watershed(dd);
 
@@ -158,7 +187,7 @@ separated by a line.
 imshow(mask)
 ```
 
-### Setting up object tracking
+### Set up tracking using a LAPLinker object
 
 1. Create a new LAPLinker object
    ```matlab
