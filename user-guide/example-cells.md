@@ -9,8 +9,8 @@ look at tracking bacteria growing under a microscope.
 ## Prerequisites
 
 * MATLAB R2016a or later with the Image Processing Toolbox [installed](https://www.mathworks.com/matlabcentral/answers/101885-how-do-i-install-additional-toolboxes-into-an-existing-installation-of-matlab)
-* The Linear Assignment toolbox is [installed](getting-started#installation)
-* Download the example image file [celldemo.tif](img/celldemo.tif)
+* The Linear Assignment toolbox is [installed](user-guide/getting-started#installation)
+* Download the example image file [celldemo.tif](../img/celldemo.tif)
 
 The example file is a timelapse image showing two doublings of a cyanobacteria
 cell. We thank the [Cameron Lab](https://www.colorado.edu/lab/cameron/) for providing the cells to make this image.
@@ -64,7 +64,7 @@ cells in the image.
    ```
 2. Use the datatips tool to determine a suitable threshold.
 
-   ![Datatip demo](img/datatip.gif)
+   ![Datatip demo](../img/datatip.gif)
 
    For this example, since the cells have a dark border, it is easier to set a
    maximum threshold value. We will choose `1.65e4` for this example.
@@ -339,3 +339,7 @@ for iT = 1:17
     
 end
 ```
+
+This code should produce an output GIF that looks like:
+
+![Tracked cells](../img/output.gif)

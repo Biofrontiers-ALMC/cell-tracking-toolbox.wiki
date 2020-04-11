@@ -46,7 +46,8 @@ The default location of the Add-Ons directory is listed [here](https://www.mathw
 A typical image analysis pipeline has the following steps:
 
 ```mermaid
-id1[Read image] -> id2[Segment objects] -> id3[Track objects] -> id4[Analyze data]
+graph LR
+  A[Read image] --> B[Segment objects] --> C[Track objects] --> D[Analyze data]
 ```
 
 The code in this toolbox helps with the last two steps (tracking objects and
