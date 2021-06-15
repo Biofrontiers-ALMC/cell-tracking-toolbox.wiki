@@ -1,7 +1,5 @@
 LAPLinker (Generated 09-Mar-2020 14:18:31)
 
-[[_TOC_]]
-
 ## Class Properties
 
 ### Solver

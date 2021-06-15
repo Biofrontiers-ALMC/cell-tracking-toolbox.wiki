@@ -8,7 +8,7 @@ microscope time-lapse image.
 ## Prerequisites
 
 * MATLAB R2016a or later with the Image Processing Toolbox [installed](https://www.mathworks.com/matlabcentral/answers/101885-how-do-i-install-additional-toolboxes-into-an-existing-installation-of-matlab)
-* The Linear Assignment toolbox is [installed](user-guide/getting-started#installation)
+* The Linear Assignment toolbox is [installed](getting-started#installation)
 * Download the example image file [celldemo.tif](img/celldemo.tif)
 
 `celldemo.tif` is a multi-page TIFF file containing time-lapse images of a
@@ -212,7 +212,7 @@ imshow(mask)
    pixels in each frame, as well as tracking division using the same metric. After
    division, each cell must grow for a minimum of 5 frames before dividing again.
 
-   Please see [configuring LAPLinker](user-guide/configuring-laplinker) for more
+   Please see [configuring LAPLinker](configuring-laplinker) for more
    details on these parameters.
 
 3. Insert the code into a for loop.
@@ -378,6 +378,6 @@ trackdata = L.tracks;
 save('demodata.mat', 'trackdata')
 ```
 
-[Continue to data analysis](user-guide/data-analysis)
+[Continue to data analysis](data-analysis)
 
-[< Back to User Guide](user-guide/contents) 
+[< Back to User Guide](contents) 

@@ -5,16 +5,16 @@ Welcome to the **developer documentation** for the **Linear Assignment toolbox**
 ## Class Documentation
 
 * [TrackArray class](TrackArray)
-* [TrackArray data structure](dev-docs/TrackArray-spec.md)
+* [TrackArray data structure](TrackArray-spec.md)
 * [LAPLinker class](LAPLinker)
 
 ## Source Code
 
-The source code for this project is managed using Git and hosted on [biof-git.colorado.edu](https://biof-git.colorado.edu/biofrontiers-imaging/lap-cell-tracker).
+The source code for this project is managed using Git and hosted on [GitHub](https://github.com/Biofrontiers-ALMC/cell-tracking-toolbox/wiki).
 
 1. To get the latest development version of the code, clone the repository using Git
 ```
-git clone git@biof-git.colorado.edu:biofrontiers-imaging/lap-cell-tracker.git
+git clone git@github.com:Biofrontiers-ALMC/cell-tracking-toolbox.git
 cd lap-cell-tracker
 ```
 2.  Switch to the development branch
@@ -42,13 +42,13 @@ lap-cell-tracker (root)
 
 ## Contributing
 
-We welcome contributions that make the code better. The recommended way to contribute code to the project is by submitting a [merge
-request](https://docs.gitlab.com/ee/user/project/merge_requests/getting_started.html).
+We welcome contributions that make the code better. The recommended way to contribute code to the project is by submitting a [pull
+request](https://docs.github.com/en/github/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request).
 
 1. (Optional but recommended) Check for open issues or open a fresh issue for your feature idea or bug.
 2. Create a copy of the project by
-   [forking](https://docs.gitlab.com/ee/user/project/repository/forking_workflow.html)
-   using the Gitlab interface on the project page.
+   [forking](https://docs.github.com/en/github/collaborating-with-pull-requests/working-with-forks)
+   using the GitHub interface on the project page.
 3. Checkout the development branch
 
    ```git
@@ -195,10 +195,10 @@ Release procedures:
    git push origin master
    git push --tags
    ```
-10. Create a [Release](https://docs.gitlab.com/ee/user/project/releases/) on
-    Gitlab:
+10. Create a [Release](https://docs.github.com/en/github/administering-a-repository/releasing-projects-on-github/managing-releases-in-a-repository#creating-a-release) on
+    GitHub:
     1. Go to **Repository** > **Tags** and select **Edit Release Notes** (pencil
-       This is not optional, it is how Gitlab creates releases.
+       This is not optional, it is how GitHub creates releases.
     2. Write the release notes. This should be bulleted list with short tags,
        e.g.
        ```markdown

@@ -6,7 +6,7 @@ This document will walk you through an analyzing data of growing bacteria cells.
 
 ## Prerequisites
 
-* Completed the [cell tracking example](user-guide/example-cell-tracking)
+* Completed the [cell tracking example](example-cell-tracking)
 * Have a MAT-file named `demodata.mat` containing a `TrackArray` object named `trackdata`
 
 ## Overview
@@ -271,4 +271,4 @@ This document concludes the example case of tracking cells.
 If you encountered any issues, please send us a ticket at
 biof-imaging@colorado.edu and we will be happy to help.
 
-[< Back to User Guide](user-guide/contents) 
+[< Back to User Guide](/contents) 

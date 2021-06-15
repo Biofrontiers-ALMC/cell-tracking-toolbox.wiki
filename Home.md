@@ -35,15 +35,15 @@ trackData = linker.tracks;
 
 ## Documentation
 
-* [Getting started](user-guide/getting-started) - *Download, installation,
+* [Getting started](getting-started) - *Download, installation,
   and basic tasks*
-* [Contents](user-guide/contents) - *List of all user documentation*
-* [Index](user-guide/index) - *List of classes, methods, and terminology*
+* [Contents](contents) - *List of all user documentation*
+* [Index](index) - *List of classes, methods, and terminology*
 
 ## Bug report and Feature requests
 
 Please submit any bug report or ideas for features on the [Issues
-Board](https://biof-git.colorado.edu/biofrontiers-imaging/lap-cell-tracker/issues)
+Board](https://github.com/Biofrontiers-ALMC/cell-tracking-toolbox/issues)
 or send us an email at biof-imaging@colorado.edu.
 
 For bug reports, please provide enough details to reproduce the error, including
@@ -70,4 +70,4 @@ We also ask that you send us an email at biof-imaging@colorado.edu so we can
 keep track of usage stats. This helps us in reporting and securing funding for
 the facility.
 
-This project is provided under the [MIT License](https://biof-git.colorado.edu/biofrontiers-imaging/lap-cell-tracker/blob/master/LICENSE.md).
+This project is provided under the [MIT License](https://github.com/Biofrontiers-ALMC/cell-tracking-toolbox/blob/dev/LICENSE).

@@ -88,8 +88,8 @@ trackData = linker.tracks;
 
 ## Next steps
 
-* Read an overview of the [tracking algorithm](user-guide/linear-assignment)
-* Work through an [example](user-guide/example-cell-tracking) tracking cells in a
+* Read an overview of the [tracking algorithm](linear-assignment)
+* Work through an [example](example-cell-tracking) tracking cells in a
   time-lapse image.
 * Learn more about features of the toolbox in the [User
   Guide](user-guide/contents).

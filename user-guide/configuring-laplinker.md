@@ -56,7 +56,7 @@ end
 
 Another common use case is to use the pixel locations in the mask to determined
 linked objects. This is best used for objects which do not move much from frame
-to frame (e.g. non-motile bacteria - see [example](user-guide/example-cell-tracking)).
+to frame (e.g. non-motile bacteria - see [example](example-cell-tracking)).
 
 ```matlab
 L = LAPLinker;
@@ -152,4 +152,4 @@ detect many division events since objects are too close to each other.
 If you are seeing many false division events, you can try increasing this value
 to see if it helps.
         
-[< Back to User Guide](user-guide/contents)
+[< Back to User Guide](contents)

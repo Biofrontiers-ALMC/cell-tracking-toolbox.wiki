@@ -1,6 +1,5 @@
 TrackArray (Generated 09-Mar-2020 14:20:54)
 
-[[_TOC_]]
 
 ## Class Properties
 

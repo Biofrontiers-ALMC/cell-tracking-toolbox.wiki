@@ -8,7 +8,7 @@ The data from these objects are grouped together (*linked*) into a single *track
 
 **Example of object tracking**
 
-![Linking objects by nearest distance](../img/linkingObjects.png)
+![Linking objects by nearest distance](linkingObjects.png)
 
 The image above shows the process of tracking the bee A in the
 first frame. In frame 2, there are two possible positions B and C (new detections). To determine
@@ -31,7 +31,7 @@ view or cell division) are also considered. These outcomes are assigned an
 alternative cost C that is 1.05 x maximum linking score. These costs are all
 combined into a single cost matrix:
 
-![Linking objects by nearest distance](../img/costMatrix.png)
+![Linking objects by nearest distance](costMatrix.png)
 
 A linear assignment algorithm is then used to assign each row to a column, such
 that the total cost is minimized. The assignment therefore represents the *most
@@ -116,6 +116,6 @@ that are identical in the two masks.
 During cell division, using this metric allows a division event to be detected
 when two cells overlap the same cell in a previous frame.
 
-![Overlapping pixels](../img/pxintersect_division.png)
+![Overlapping pixels](pxintersect_division.png)
 
-[< Back to User Guide](user-guide/contents)
+[< Back to User Guide](contents)
