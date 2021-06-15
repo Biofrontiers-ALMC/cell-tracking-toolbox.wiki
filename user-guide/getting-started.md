@@ -7,7 +7,7 @@ toolbox.
 
 ## Installation
 
-1. Download the latest version of the toolbox from the [Releases page](https://biof-git.colorado.edu/biofrontiers-imaging/lap-cell-tracker/-/releases).
+1. Download the latest version of the toolbox from the [Releases page](https://github.com/Biofrontiers-ALMC/cell-tracking-toolbox/releases).
 2. Open the toolbox files (*.mltbx). Your system should prompt you to open the
    files with MATLAB. Select **Install**.
    
